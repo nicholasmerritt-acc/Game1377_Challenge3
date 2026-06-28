@@ -1057,7 +1057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameOver: 0
   floatForce: 50
-  topBound: 10
+  bounceForce: 15
   floatAction:
     m_Name: floatAction
     m_Type: 0
