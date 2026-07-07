@@ -1,10 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class MoveLeftX : MonoBehaviour
 {
-    public float speed;
+    [SerializeField] private float speed;
     private PlayerControllerX playerControllerScript;
     private float leftBound = -10;
 
@@ -18,7 +16,7 @@ public class MoveLeftX : MonoBehaviour
     void Update()
     {
         // If game is not over, move to the left
-        if (!playerControllerScript.gameOver)
+        if (!playerControllerScript.GameOver)
         {
             transform.Translate(Vector3.left * speed * Time.deltaTime, Space.World);
         }

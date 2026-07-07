@@ -285,6 +285,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ce26e6539c8b45f0aff009711deae77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  xPosition: 30
+  yPositionMin: 5
+  yPositionMax: 15
+  zPosition: 0
   objectPrefabs:
   - {fileID: 8579601760348528630, guid: 0752829c2e3ba4cb78049ff40067a24f, type: 3}
   - {fileID: 11368019182273911, guid: 1db47c5ef25154fb1806822c25335042, type: 3}
@@ -925,31 +929,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c3da77984db434cf7a7209211eb746ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameOver: 0
+  GameOver: 0
+  topBound: 13
+  initialForce: 5
   floatForce: 50
   bounceForce: 15
-  floatAction:
-    m_Name: floatAction
+  gravityModifier: 1.5
+  FloatAction:
+    m_Name: Float
     m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: a4e82c91-6b53-47da-9e10-8d2f7b1c4036
+    m_ExpectedControlType: Button
+    m_Id: 8ca5df9c-449c-40c2-bb78-ff84dd2675bb
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings:
     - m_Name: 
-      m_Id: c1d74f25-8a96-4e3b-b072-5f9e0a3d8614
+      m_Id: c7c5e986-d0ff-45b4-823c-a8ab6f0d7fec
       m_Path: <Keyboard>/space
       m_Interactions: 
       m_Processors: 
       m_Groups: 
-      m_Action: floatAction
+      m_Action: Float
       m_Flags: 0
     m_Flags: 0
-  explosionParticle: {fileID: 1171260740}
-  fireworksParticle: {fileID: 66121944}
-  moneySound: {fileID: 8300000, guid: af9f934eb4288464eb120a5857921cc3, type: 3}
-  explodeSound: {fileID: 8300000, guid: 774ebc5c074ce4695b7cc310fbd44087, type: 3}
-  bounceSound: {fileID: 8300000, guid: ccb9b31174a3a43709a113a9c7cf4252, type: 3}
+  ExplosionParticle: {fileID: 1171260740}
+  FireworksParticle: {fileID: 66121944}
+  audioDuration: 1
+  MoneySound: {fileID: 8300000, guid: af9f934eb4288464eb120a5857921cc3, type: 3}
+  ExplodeSound: {fileID: 8300000, guid: 774ebc5c074ce4695b7cc310fbd44087, type: 3}
+  BounceSound: {fileID: 8300000, guid: ccb9b31174a3a43709a113a9c7cf4252, type: 3}
 --- !u!1001 &2097113909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1085,7 +1093,7 @@ GameObject:
   - component: {fileID: 1984236390720035106}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

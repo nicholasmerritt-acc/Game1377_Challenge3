@@ -1,9 +1,11 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SpawnManagerX : MonoBehaviour
 {
+    [SerializeField] private int xPosition = 30;
+    [SerializeField] private int yPositionMin = 5;
+    [SerializeField] private int yPositionMax = 15;
+    [SerializeField] private int zPosition = 0;
     public GameObject[] objectPrefabs;
     private float spawnDelay = 2;
     private float spawnInterval = 1.5f;
@@ -20,15 +22,14 @@ public class SpawnManagerX : MonoBehaviour
     // Spawn obstacles
     public void SpawnObjects()
     {
-        // Set random spawn location and random object index
-        Vector3 spawnLocation = new Vector3(30, Random.Range(5, 15), 0);
-        int index = Random.Range(0, objectPrefabs.Length);
-
         // If game is still active, spawn new object
-        if (!playerControllerScript.gameOver)
+        if (!playerControllerScript.GameOver)
         {
+            // Set random spawn location and random object index
+            Vector3 spawnLocation = new Vector3(xPosition, Random.Range(yPositionMin, yPositionMax), zPosition);
+            int index = Random.Range(0, objectPrefabs.Length);
+
             Instantiate(objectPrefabs[index], spawnLocation, objectPrefabs[index].transform.rotation);
         }
-
     }
 }

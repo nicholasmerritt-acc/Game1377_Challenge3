@@ -1,10 +1,8 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SpinObjectsX : MonoBehaviour
 {
-    public float spinSpeed;
+    [SerializeField] private float spinSpeed;
 
     // Update is called once per frame
     void Update()
